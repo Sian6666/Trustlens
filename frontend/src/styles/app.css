@@ -228,3 +228,32 @@ mark { background: #ffd166; border-radius: 4px; padding: 1px 3px; }
   color: #25748c;
   font-size: 1.35rem;
 }
+
+.public-home { margin: 5vh auto 0; max-width: 920px; }
+.public-intro { max-width: 720px; margin-bottom: 24px; }
+.public-intro h1 { font-size: 2.8rem; line-height: 1.05; margin: 8px 0 12px; }
+.public-intro p { color: #575249; font-size: 1.08rem; max-width: 660px; }
+.public-analyzer { display: grid; gap: 12px; }
+.public-analyzer textarea { min-height: 150px; }
+.public-form-footer { align-items: center; display: flex; justify-content: space-between; gap: 12px; }
+.public-form-footer > span, .public-result small { color: #746f66; font-size: .85rem; }
+.example-list { display: grid; gap: 8px; }
+.example-list > span { color: #746f66; font-size: .85rem; font-weight: 700; }
+.example-list button, .back-link, .community-link { background: none; border: 0; color: #245f71; cursor: pointer; padding: 4px 0; text-align: left; text-decoration: underline; }
+.public-result { background: #fffdf9; border: 1px solid #d6cec0; border-left: 5px solid #2f8f6b; border-radius: 6px; display: grid; gap: 12px; margin-top: 8px; padding: 16px; }
+.public-result.suspicious { border-left-color: #d89022; }
+.public-result.high { border-left-color: #c43b2f; }
+.result-title { align-items: center; display: flex; gap: 12px; }
+.result-title h2 { font-size: 1.3rem; margin: 0; }
+.finding-group { display: grid; gap: 8px; }
+.finding-group > div { display: grid; gap: 3px; padding-left: 10px; border-left: 2px solid #ded6c9; }
+.finding-group span { color: #575249; font-size: .92rem; }
+.privacy-note { align-items: start; color: #3e4946; display: flex; gap: 10px; margin: 18px 2px; }
+.privacy-note p { margin: 0; }
+.how-it-works { border-top: 1px solid #ded6c9; display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); margin-top: 28px; padding-top: 20px; }
+.how-it-works span { color: #25748c; font-weight: 800; }
+.how-it-works strong { display: block; }
+.how-it-works p { color: #746f66; margin: 4px 0; }
+.community-link { margin-top: 20px; }
+.back-link { display: block; margin: 0 auto; max-width: 1120px; }
+@media (max-width: 560px) { .public-home { margin-top: 3vh; } .public-intro h1 { font-size: 2.15rem; } .public-form-footer { align-items: stretch; flex-direction: column; } .how-it-works { grid-template-columns: 1fr; gap: 8px; } }

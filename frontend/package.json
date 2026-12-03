@@ -6,16 +6,29 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "latest",
-    "vite": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "socket.io-client": "latest",
-    "recharts": "latest",
-    "lucide-react": "latest"
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "socket.io-client": "4.8.4",
+    "recharts": "3.11.3",
+    "lucide-react": "1.87.0"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/user-event": "14.6.1",
+    "jsdom": "27.4.0",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "ws": "8.23.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
 }

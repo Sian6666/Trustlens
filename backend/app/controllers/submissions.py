@@ -7,6 +7,7 @@ from app.extensions import db, limiter, socketio
 from app.models import Submission, Vote
 from app.services.cache import invalidate_prefix
 from app.services.detector import analyze_content
+from app.services.url_analyzer import analyze_urls
 from app.utils.validation import (
     ALLOWED_VOTES,
     normalize_for_search,
@@ -16,6 +17,38 @@ from app.utils.validation import (
 )
 
 submissions_bp = Blueprint("submissions", __name__)
+
+
+@submissions_bp.post("/analyze")
+@limiter.limit("20 per minute")
+def analyze_anonymously():
+    """Analyze a message without account creation or storing its content."""
+    payload = request.get_json(silent=True) or {}
+    content = sanitize_text(payload.get("content", ""), max_length=5000)
+    analysis = analyze_content(content)
+    url_findings = analyze_urls(content)
+    score = analysis["risk_score"]
+    level = "high" if score >= 70 else "suspicious" if score >= 40 or url_findings else "no_obvious_warning_signs"
+    return jsonify({
+        "assessment": level,
+        "risk_score": score,
+        "risk_score_source": "rule_based_message_signals_only",
+        "rule_findings": analysis["detector_reasons"],
+        "url_findings": url_findings,
+        "recommended_action": _recommended_action(level, analysis["detector_reasons"], url_findings),
+        "disclaimer": "Automated checks can miss scams or flag legitimate messages. No warning signs do not prove a message is safe.",
+        "stored": False,
+        "model": {"status": "not_configured", "prediction": None, "confidence": None},
+    })
+
+
+def _recommended_action(level, rule_findings, url_findings):
+    labels = {finding["label"] for finding in rule_findings + url_findings}
+    if labels.intersection({"credential or OTP request", "otp", "password", "Login details embedded in link"}):
+        return "Do not share an OTP or password. Contact the organisation through its official app or phone number."
+    if url_findings or level in {"high", "suspicious"}:
+        return "Avoid opening links or sending money. Verify the request using a contact method you already trust."
+    return "No obvious warning signs were detected. Verify the sender independently before sharing information or paying."
 
 
 @submissions_bp.post("")

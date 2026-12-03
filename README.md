@@ -1,6 +1,6 @@
 ﻿# TrustLens
 
-TrustLens is a production-oriented full stack platform for real-time scam and misinformation detection. It combines authenticated reporting, explainable risk scoring, community validation, searchable incident history, trend analytics, WebSocket live updates, rate limiting, caching, containerized deployment, health checks, automated tests, and CI.
+TrustLens is a scam and phishing safety assistant. Visitors can check suspicious messages without creating an account; signed-in users can additionally report incidents to the community dashboard.
 
 ## Why this project matters
 
@@ -9,6 +9,8 @@ Scam detection is a practical trust-and-safety problem: the system must classify
 ## Core Features
 
 - Authenticated signup, login, and protected write operations with JWT access tokens.
+- Anonymous message checking that does not persist the submitted text.
+- Local URL structure checks. The server never fetches user-submitted links.
 - Explainable detector with keyword, pattern, URL, urgency, impersonation, and payment-risk signals.
 - Real-time Socket.IO feed for new submissions and community votes.
 - Community voting with duplicate-vote protection.
@@ -18,6 +20,8 @@ Scam detection is a practical trust-and-safety problem: the system must classify
 - Security headers, CORS restrictions, input sanitization, password hashing, and rate limits.
 - Docker Compose for PostgreSQL, Redis, Flask API, and React frontend.
 - Pytest API/unit tests and GitHub Actions CI.
+
+**Detection transparency:** the current detector is rules-based, not machine learning. There is no reviewed dataset or trained model in this repository. The public API labels ML as `not_configured`; scores are heuristic and are not probabilities. “No obvious warning signs” does not mean safe.
 
 ## Stack
 
@@ -48,10 +52,10 @@ Open:
 Backend:
 
 ```powershell
-cd backend
+cd "C:\Users\bhuva\Documents\build-a-production-ready-full-stack\backend"
 python -m venv .venv
-.\.venv\Scripts\activate
-pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 python run.py
 ```
@@ -59,25 +63,28 @@ python run.py
 Frontend:
 
 ```powershell
-cd frontend
-npm install
+cd "C:\Users\bhuva\Documents\build-a-production-ready-full-stack\frontend"
+npm ci
 npm run dev
 ```
+
+For complete Windows setup, database details, troubleshooting, and Docker options, see [Run TrustLens](docs/RUN_TRUSTLENS.md). For a real API-backed walkthrough with fictional messages, see [Demo TrustLens](docs/DEMO_TRUSTLENS.md).
 
 ## Tests
 
 Backend:
 
 ```powershell
-cd backend
-pytest -q
+cd "C:\Users\bhuva\Documents\build-a-production-ready-full-stack\backend"
+python -m pytest -q
 ```
 
 Frontend build check:
 
 ```powershell
-cd frontend
-npm install
+cd "C:\Users\bhuva\Documents\build-a-production-ready-full-stack\frontend"
+npm ci
+npm test
 npm run build
 ```
 
@@ -105,6 +112,10 @@ For Docker Compose, the backend receives PostgreSQL and Redis URLs from `docker-
 - [Security](docs/SECURITY.md)
 - [Deployment](docs/DEPLOYMENT.md)
 - [Resume and Interview Story](docs/RESUME_STORY.md)
+- [Beginner Learning Guide](docs/LEARN_TRUSTLENS.md)
+- [Interview Guide](docs/INTERVIEW_GUIDE.md)
+- [Windows Run Guide](docs/RUN_TRUSTLENS.md)
+- [Demonstration Walkthrough](docs/DEMO_TRUSTLENS.md)
 
 ## Production Checklist
 

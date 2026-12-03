@@ -3,6 +3,22 @@
     assert client.get("/ready").status_code == 200
 
 
+def test_anonymous_analysis_does_not_store_content(client):
+    response = client.post("/api/submissions/analyze", json={"content": "Your parcel is waiting. Pay at http://bit.ly/parcel"})
+    assert response.status_code == 200
+    body = response.get_json()
+    assert body["assessment"] == "suspicious"
+    assert body["stored"] is False
+    assert body["model"]["status"] == "not_configured"
+    assert any(item["label"] == "Shortened link" for item in body["url_findings"])
+    assert client.get("/api/submissions").status_code == 401
+
+
+def test_anonymous_analysis_rejects_empty_and_oversized_content(client):
+    assert client.post("/api/submissions/analyze", json={"content": "  "}).status_code == 400
+    assert client.post("/api/submissions/analyze", json={"content": "x" * 5001}).status_code == 400
+
+
 def test_signup_login_and_me(client):
     signup = client.post(
         "/api/auth/signup",

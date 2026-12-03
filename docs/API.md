@@ -52,6 +52,14 @@ Returns the current authenticated user.
 
 ## Submissions
 
+### POST `/submissions/analyze` (anonymous, not persisted)
+
+Checks message rules and URL structure locally. Submitted content is not saved, no submitted URL is contacted, and no ML model is configured in the current release.
+
+Request: `{ "content": "Your parcel is waiting. Pay at http://bit.ly/example" }`
+
+Response fields include `assessment` (`high`, `suspicious`, or `no_obvious_warning_signs`), `risk_score` (message rules only), `rule_findings`, `url_findings`, `recommended_action`, `disclaimer`, `stored: false`, and an explicit `model.status: not_configured`.
+
 ### POST `/submissions`
 
 Analyze and store pasted content.

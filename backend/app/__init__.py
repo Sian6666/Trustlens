@@ -15,6 +15,7 @@ def create_app(config_class=Config):
     configure_logging()
     app = Flask(__name__)
     app.config.from_object(config_class)
+    app.config.setdefault("MAX_CONTENT_LENGTH", 16 * 1024)
 
     db.init_app(app)
     migrate.init_app(app, db)
