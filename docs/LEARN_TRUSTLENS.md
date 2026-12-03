@@ -56,7 +56,9 @@ Start with `PublicAnalyzer.jsx`, then follow its call into `api.js`, the `/analy
 
 ### Message detector
 
-`analyze_content()` in `detector.py` checks configured phrases and regular expressions, adds their weights, caps the score at 100, maps it to low/medium/high, and returns reason labels. This is deterministic rules-based scoring, not ML. A phrase can appear in harmless context, and new scam language can be missed. Its score is a heuristic, not a calibrated probability.
+`analyze_content()` in `detector.py` checks a small set of high-signal phrases, contextual regular expressions, and `COMBINATION_RULES`. A combination rule contributes only when every listed signal is present; for example, UPI/payment request + reward language + approve/accept intent is stronger evidence than the word “UPI” alone. Reasons include a category and explanation. The optional `include_url_findings=False` mode is used by the anonymous route so message findings and URL findings remain separate. This is deterministic rules-based scoring, not ML. The score is a heuristic, not a calibrated probability.
+
+The regression suite in `backend/tests/test_detector.py` has 11 fictional scam scenarios, four alternate scam phrasings, and 10 ordinary messages. It checks expected score bands and that message-only mode contains no URL findings. This verifies those examples only; it is not a representative real-world accuracy benchmark, and new wording may still be missed.
 
 ### URL analyzer
 

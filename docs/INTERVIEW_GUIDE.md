@@ -35,3 +35,7 @@ Trace `PublicAnalyzer.jsx` → `api.js` → `analyze_anonymously()` in `submissi
 - No schema change was needed for anonymous checks, so existing databases remain structurally compatible.
 - URL inspection is local only to avoid unsafe fetching.
 - No fabricated ML scores or benchmark claims are included.
+
+## Rule coverage and its test boundary
+
+The detector uses multi-signal rules for bank account pressure, UPI reward/approval requests, OTP or credential disclosure, recruitment fees, remote support access, guaranteed investment returns, delivery personal-data requests, authority threats with financial coercion, prize advance fees, and account-code forwarding. The test suite includes 11 fictional scam examples, four alternate phrasings, and 10 benign messages. All are regression examples written by the project, not external validation data. Do not describe these results as real-world accuracy or universal detection. Anonymous API response keeps message-rule findings separate from URL-analysis findings.

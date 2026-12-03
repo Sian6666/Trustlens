@@ -11,6 +11,8 @@ def test_anonymous_analysis_does_not_store_content(client):
     assert body["stored"] is False
     assert body["model"]["status"] == "not_configured"
     assert any(item["label"] == "Shortened link" for item in body["url_findings"])
+    assert all(item["type"] != "url" for item in body["rule_findings"])
+    assert all(item["category"] != "link obfuscation" for item in body["rule_findings"])
     assert client.get("/api/submissions").status_code == 401
 
 

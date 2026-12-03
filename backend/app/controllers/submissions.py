@@ -25,7 +25,7 @@ def analyze_anonymously():
     """Analyze a message without account creation or storing its content."""
     payload = request.get_json(silent=True) or {}
     content = sanitize_text(payload.get("content", ""), max_length=5000)
-    analysis = analyze_content(content)
+    analysis = analyze_content(content, include_url_findings=False)
     url_findings = analyze_urls(content)
     score = analysis["risk_score"]
     level = "high" if score >= 70 else "suspicious" if score >= 40 or url_findings else "no_obvious_warning_signs"
